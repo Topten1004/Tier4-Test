@@ -1,0 +1,75 @@
+﻿<Window x:Class="Tier4.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Patient Test Manager" Height="600" Width="1000" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Patients Section -->
+        <TextBlock Grid.Row="0" Text="Patients" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+        
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <DataGrid Grid.Column="0" Name="PatientsDataGrid" 
+                      AutoGenerateColumns="False" 
+                      IsReadOnly="True" 
+                      SelectionChanged="PatientsDataGrid_SelectionChanged"
+                      Margin="0,0,10,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Date of Birth" Binding="{Binding DateOfBirth, StringFormat=yyyy-MM-dd}" Width="120"/>
+                    <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel Grid.Column="1" Orientation="Vertical">
+                <Button Name="AddPatientButton" Content="Add Patient" Width="120" Height="30" Margin="0,0,0,10" Click="AddPatientButton_Click"/>
+                <Button Name="EditPatientButton" Content="Edit Patient" Width="120" Height="30" Margin="0,0,0,10" Click="EditPatientButton_Click"/>
+                <Button Name="DeletePatientButton" Content="Delete Patient" Width="120" Height="30" Margin="0,0,0,10" Click="DeletePatientButton_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Tests Section -->
+        <TextBlock Grid.Row="2" Text="Tests" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+        
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <DataGrid Grid.Column="0" Name="TestsDataGrid" 
+                      AutoGenerateColumns="False" 
+                      IsReadOnly="True"
+                      Margin="0,0,10,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Test Name" Binding="{Binding TestName}" Width="*"/>
+                    <DataGridTextColumn Header="Test Date" Binding="{Binding TestDate, StringFormat=yyyy-MM-dd}" Width="120"/>
+                    <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="100"/>
+                    <DataGridCheckBoxColumn Header="Within Threshold" Binding="{Binding IsWithinThreshold}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel Grid.Column="1" Orientation="Vertical">
+                <Button Name="AddTestButton" Content="Add Test" Width="120" Height="30" Margin="0,0,0,10" Click="AddTestButton_Click" IsEnabled="False"/>
+                <Button Name="EditTestButton" Content="Edit Test" Width="120" Height="30" Margin="0,0,0,10" Click="EditTestButton_Click" IsEnabled="False"/>
+                <Button Name="DeleteTestButton" Content="Delete Test" Width="120" Height="30" Margin="0,0,0,10" Click="DeleteTestButton_Click" IsEnabled="False"/>
+                <Button Name="ReportButton" Content="Generate Report" Width="120" Height="30" Margin="0,10,0,0" Click="ReportButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
